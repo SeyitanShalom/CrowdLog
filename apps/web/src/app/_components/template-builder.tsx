@@ -210,6 +210,19 @@ function requestedInviteEventId() {
   return new URLSearchParams(window.location.search).get("eventId")?.trim() || null;
 }
 
+function requestedInviteEmail() {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
+  return (
+    new URLSearchParams(window.location.search)
+      .get("reviewerEmail")
+      ?.trim()
+      .toLowerCase() || null
+  );
+}
+
 function findPortfolioDemoEvent(events: CrowdLogEvent[]) {
   if (!shouldOpenPortfolioDemo()) {
     return null;
@@ -304,10 +317,29 @@ export function TemplateBuilder() {
           setCurrentUser(session.user);
           setAuthDraft((currentDraft) => ({
             ...currentDraft,
-            email: session.user?.email ?? currentDraft.email,
+            email:
+              session.user?.email ??
+              requestedInviteEmail() ??
+              currentDraft.email,
             name: session.user?.name ?? currentDraft.name,
             phone: session.user?.phone ?? currentDraft.phone,
           }));
+        }
+
+        const invitedEmail = requestedInviteEmail();
+
+        if (
+          session.user &&
+          invitedEmail &&
+          session.user.email.trim().toLowerCase() !== invitedEmail
+        ) {
+          if (!shouldIgnore) {
+            setStatus({
+              tone: "info",
+              text: `This invitation was sent to ${invitedEmail}. Sign out to continue with that account.`,
+            });
+          }
+          return;
         }
 
         if (!session.user) {
@@ -492,6 +524,16 @@ export function TemplateBuilder() {
 
     if (!isValidEmailAddress(email)) {
       setAuthStatus({ tone: "error", text: "Enter a valid email address." });
+      return;
+    }
+
+    const invitedEmail = requestedInviteEmail();
+
+    if (invitedEmail && email.toLowerCase() !== invitedEmail) {
+      setAuthStatus({
+        tone: "error",
+        text: `Sign in with the invited email address: ${invitedEmail}`,
+      });
       return;
     }
 
@@ -705,7 +747,11 @@ export function TemplateBuilder() {
       setReviewStatus(null);
       setStatus({ tone: "info", text: "Signed out." });
       setAuthStatus(null);
-      setAuthDraft((currentDraft) => ({ ...currentDraft, password: "" }));
+      setAuthDraft((currentDraft) => ({
+        ...currentDraft,
+        email: requestedInviteEmail() ?? currentDraft.email,
+        password: "",
+      }));
       setIsLoadingEvents(false);
       setIsSigningIn(false);
     }
@@ -1680,6 +1726,71 @@ export function TemplateBuilder() {
         <div className="glass-panel rounded-lg px-5 py-4 text-sm font-medium text-[#667265]">
           Loading CrowdLog...
         </div>
+      </div>
+    );
+  }
+
+  const invitedEmail = requestedInviteEmail();
+  const signedInAsDifferentInviteUser = Boolean(
+    invitedEmail &&
+      currentUser &&
+      currentUser.email.trim().toLowerCase() !== invitedEmail,
+  );
+
+  if (invitedEmail && (!currentUser || signedInAsDifferentInviteUser)) {
+    return (
+      <div className="app-shell flex min-h-screen items-center justify-center px-4 py-8 text-[#1f2d28]">
+        <section className="glass-panel w-full max-w-lg overflow-hidden rounded-xl">
+          <div className="panel-head px-5 py-5 sm:px-7">
+            <p className="text-sm font-bold uppercase tracking-wide text-[#246c5a]">
+              CrowdLog reviewer invitation
+            </p>
+            <h1 className="mt-2 text-xl font-semibold text-[#1f2d28]">
+              Sign in to review this event
+            </h1>
+            <p className="mt-2 text-sm leading-6 text-[#68776f]">
+              This invitation is for <strong className="break-all text-[#33433b]">{invitedEmail}</strong>. Sign in with that email address to open the event with reviewer access.
+            </p>
+          </div>
+          <div className="grid gap-3 px-5 py-5 sm:px-7">
+            {signedInAsDifferentInviteUser ? (
+              <>
+                <p className="rounded-lg border border-[#eadcae] bg-[#fff9e8] px-3 py-2.5 text-sm leading-5 text-[#725b16]">
+                  You’re currently signed in as {currentUser?.email}. Sign out first, then sign in with the invited address.
+                </p>
+                <button
+                  type="button"
+                  onClick={signOut}
+                  disabled={isSigningIn}
+                  className="action-primary h-10 rounded-md px-4 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {isSigningIn ? "Signing out..." : "Sign out and continue"}
+                </button>
+              </>
+            ) : (
+              <>
+                <p className="text-sm leading-5 text-[#68776f]">
+                  Sign in to your CrowdLog account, or create one using the invited email address.
+                </p>
+                <div className="flex justify-start">
+                  <AuthPanel
+                    currentUser={null}
+                    authDraft={authDraft}
+                    authStatus={authStatus}
+                    isLoadingSession={isLoadingSession}
+                    isSigningIn={isSigningIn}
+                    onAuthDraftChange={setAuthDraft}
+                    onAuthStatusReset={() => setAuthStatus(null)}
+                    onRequestOtp={requestAuthOtp}
+                    onSignIn={signIn}
+                    onVerifyOtp={verifyAuthOtp}
+                    onSignOut={signOut}
+                  />
+                </div>
+              </>
+            )}
+          </div>
+        </section>
       </div>
     );
   }

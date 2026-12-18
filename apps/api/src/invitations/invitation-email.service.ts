@@ -381,7 +381,7 @@ export function buildReviewerInvitationEmail(
     input.invitedByName?.trim() ||
     input.invitedByEmail?.trim() ||
     "A CrowdLog event owner";
-  const inviteUrl = invitationUrl(appBaseUrl, input.eventId);
+  const inviteUrl = invitationUrl(appBaseUrl, input.eventId, input.reviewerEmail);
   const eventTitle = input.eventTitle.trim() || "this CrowdLog event";
   const subject = `You're invited to review ${eventTitle} on CrowdLog`;
   const text = [
@@ -479,16 +479,25 @@ function appBaseUrlWithFallback() {
   );
 }
 
-function invitationUrl(appBaseUrl: string, eventId: string) {
+function invitationUrl(
+  appBaseUrl: string,
+  eventId: string,
+  reviewerEmail: string,
+) {
   try {
     const url = new URL(appBaseUrl);
 
     url.searchParams.set("eventId", eventId);
+    url.searchParams.set("reviewerEmail", reviewerEmail.trim().toLowerCase());
     return url.toString();
   } catch {
+    const params = new URLSearchParams({
+      eventId,
+      reviewerEmail: reviewerEmail.trim().toLowerCase(),
+    });
     const separator = appBaseUrl.includes("?") ? "&" : "?";
 
-    return `${appBaseUrl}${separator}eventId=${encodeURIComponent(eventId)}`;
+    return `${appBaseUrl}${separator}${params.toString()}`;
   }
 }
 
