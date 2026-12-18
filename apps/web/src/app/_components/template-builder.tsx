@@ -1788,7 +1788,7 @@ export function TemplateBuilder() {
                 <input
                   value={draft.title}
                   onChange={(event) => updateDraft("title", event.target.value)}
-                  className="h-11 rounded-md border border-[#cbd5c8] bg-white px-3 text-sm font-normal outline-none transition focus:border-[#ff6a00] focus:ring-2 focus:ring-[#fed7aa]"
+                  className="h-10 rounded-md border border-[#cbd5c8] bg-white px-3 text-sm font-normal outline-none transition focus:border-[#ff6a00] focus:ring-2 focus:ring-[#fed7aa]"
                 />
               </label>
               <label className="grid gap-1.5 text-sm font-medium text-[#334033]">
@@ -1799,7 +1799,7 @@ export function TemplateBuilder() {
                   onChange={(event) =>
                     updateDraft("eventDate", event.target.value)
                   }
-                  className="h-11 rounded-md border border-[#cbd5c8] bg-white px-3 text-sm font-normal outline-none transition focus:border-[#ff6a00] focus:ring-2 focus:ring-[#fed7aa]"
+                  className="h-10 rounded-md border border-[#cbd5c8] bg-white px-3 text-sm font-normal outline-none transition focus:border-[#ff6a00] focus:ring-2 focus:ring-[#fed7aa]"
                 />
               </label>
               <label className="grid gap-1.5 text-sm font-medium text-[#334033] sm:col-span-2">
@@ -1810,7 +1810,7 @@ export function TemplateBuilder() {
                     updateDraft("description", event.target.value)
                   }
                   rows={2}
-                  className="min-h-20 resize-y rounded-md border border-[#cbd5c8] bg-white px-3 py-2 text-sm font-normal outline-none transition focus:border-[#ff6a00] focus:ring-2 focus:ring-[#fed7aa] sm:min-h-24"
+                  className="min-h-[4.5rem] resize-y rounded-md border border-[#cbd5c8] bg-white px-3 py-2 text-sm font-normal outline-none transition focus:border-[#ff6a00] focus:ring-2 focus:ring-[#fed7aa] sm:min-h-20"
                 />
               </label>
             </div>
@@ -1840,7 +1840,7 @@ export function TemplateBuilder() {
                 <button
                   type="button"
                   onClick={addField}
-                  className="action-primary h-11 rounded-lg px-4 text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-[#fed7aa]"
+                  className="action-primary h-10 rounded-lg px-3.5 text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-[#fed7aa]"
                 >
                   + Add field
                 </button>
@@ -1855,7 +1855,7 @@ export function TemplateBuilder() {
                   onChange={(event) =>
                     updateDraft("templateName", event.target.value)
                   }
-                  className="h-11 rounded-md border border-[#cbd5c8] bg-white px-3 text-sm font-normal outline-none transition focus:border-[#ff6a00] focus:ring-2 focus:ring-[#fed7aa]"
+                  className="h-10 rounded-md border border-[#cbd5c8] bg-white px-3 text-sm font-normal outline-none transition focus:border-[#ff6a00] focus:ring-2 focus:ring-[#fed7aa]"
                 />
               </label>
 
@@ -1874,7 +1874,7 @@ export function TemplateBuilder() {
                     <button
                       type="button"
                       onClick={addField}
-                      className="action-primary mt-4 h-11 rounded-md px-4 text-sm font-semibold text-white"
+                      className="action-primary mt-4 h-10 rounded-md px-3.5 text-sm font-semibold text-white"
                     >
                       Add first field
                     </button>
@@ -1907,7 +1907,7 @@ export function TemplateBuilder() {
                             onChange={(event) =>
                               updateFieldLabel(field.id, event.target.value)
                             }
-                            className="h-11 w-full rounded-md border border-[#cbd5c8] bg-white px-3 text-sm font-normal normal-case tracking-normal text-[#1f2a22] outline-none transition focus:border-[#ff6a00] focus:ring-2 focus:ring-[#fed7aa] sm:h-10"
+                            className="h-10 w-full rounded-md border border-[#cbd5c8] bg-white px-3 text-sm font-normal normal-case tracking-normal text-[#1f2a22] outline-none transition focus:border-[#ff6a00] focus:ring-2 focus:ring-[#fed7aa]"
                           />
                         </label>
 
@@ -1921,7 +1921,7 @@ export function TemplateBuilder() {
                                 type: event.target.value as FieldType,
                               }))
                             }
-                            className="h-11 w-full rounded-md border border-[#cbd5c8] bg-white px-2 text-sm font-normal normal-case tracking-normal text-[#1f2a22] outline-none transition focus:border-[#ff6a00] focus:ring-2 focus:ring-[#fed7aa] sm:h-10"
+                            className="h-10 w-full rounded-md border border-[#cbd5c8] bg-white px-2 text-sm font-normal normal-case tracking-normal text-[#1f2a22] outline-none transition focus:border-[#ff6a00] focus:ring-2 focus:ring-[#fed7aa]"
                           >
                             {FIELD_TYPES.map((type) => (
                               <option key={type} value={type}>
@@ -1931,7 +1931,7 @@ export function TemplateBuilder() {
                           </select>
                         </label>
 
-                        <label className="flex h-11 items-center gap-2 self-end rounded-md border border-[#dfe4dc] bg-white px-3 text-sm font-medium text-[#334033] sm:h-10">
+                        <label className="flex h-10 items-center gap-2 self-end rounded-md border border-[#dfe4dc] bg-white px-3 text-sm font-medium text-[#334033]">
                           <input
                             type="checkbox"
                             checked={field.required}
@@ -1956,7 +1956,7 @@ export function TemplateBuilder() {
                                 aliasesText: event.target.value,
                               }))
                             }
-                            className="h-11 w-full rounded-md border border-[#cbd5c8] bg-white px-3 text-sm font-normal normal-case tracking-normal text-[#1f2a22] outline-none transition focus:border-[#ff6a00] focus:ring-2 focus:ring-[#fed7aa] sm:h-10"
+                            className="h-10 w-full rounded-md border border-[#cbd5c8] bg-white px-3 text-sm font-normal normal-case tracking-normal text-[#1f2a22] outline-none transition focus:border-[#ff6a00] focus:ring-2 focus:ring-[#fed7aa]"
                           />
                         </label>
 
@@ -1971,7 +1971,7 @@ export function TemplateBuilder() {
                                   optionsText: event.target.value,
                                 }))
                               }
-                              className="h-11 w-full rounded-md border border-[#cbd5c8] bg-white px-3 text-sm font-normal normal-case tracking-normal text-[#1f2a22] outline-none transition focus:border-[#ff6a00] focus:ring-2 focus:ring-[#fed7aa] sm:h-10"
+                              className="h-10 w-full rounded-md border border-[#cbd5c8] bg-white px-3 text-sm font-normal normal-case tracking-normal text-[#1f2a22] outline-none transition focus:border-[#ff6a00] focus:ring-2 focus:ring-[#fed7aa]"
                             />
                           </label>
                         ) : null}
@@ -1984,7 +1984,7 @@ export function TemplateBuilder() {
                           disabled={index === 0}
                           aria-label={`Move field ${index + 1} up`}
                           title="Move up"
-                          className="grid h-11 w-11 place-items-center rounded-lg border border-[#dce5df] text-base font-semibold text-[#52685e] transition hover:bg-[#f3f7f4] disabled:cursor-not-allowed disabled:opacity-45"
+                          className="grid h-10 w-10 place-items-center rounded-lg border border-[#dce5df] text-sm font-semibold text-[#52685e] transition hover:bg-[#f3f7f4] disabled:cursor-not-allowed disabled:opacity-45"
                         >
                           ↑
                         </button>
@@ -1994,14 +1994,14 @@ export function TemplateBuilder() {
                           disabled={index === draft.fields.length - 1}
                           aria-label={`Move field ${index + 1} down`}
                           title="Move down"
-                          className="grid h-11 w-11 place-items-center rounded-lg border border-[#dce5df] text-base font-semibold text-[#52685e] transition hover:bg-[#f3f7f4] disabled:cursor-not-allowed disabled:opacity-45"
+                          className="grid h-10 w-10 place-items-center rounded-lg border border-[#dce5df] text-sm font-semibold text-[#52685e] transition hover:bg-[#f3f7f4] disabled:cursor-not-allowed disabled:opacity-45"
                         >
                           ↓
                         </button>
                         <button
                           type="button"
                           onClick={() => removeField(field.id)}
-                          className="h-11 rounded-md border border-[#d9b7aa] px-3 text-sm font-medium text-[#8a3d2d] transition hover:bg-[#fff1ed]"
+                          className="h-10 rounded-md border border-[#d9b7aa] px-3 text-sm font-medium text-[#8a3d2d] transition hover:bg-[#fff1ed]"
                         >
                           Remove
                         </button>
@@ -2031,7 +2031,7 @@ export function TemplateBuilder() {
                   <button
                     type="button"
                     onClick={resetDraft}
-                    className="h-11 rounded-md border border-[#cbd5c8] px-4 text-sm font-semibold text-[#334033] transition hover:bg-[#f3f5ef]"
+                    className="h-10 rounded-md border border-[#cbd5c8] px-3.5 text-sm font-semibold text-[#334033] transition hover:bg-[#f3f5ef]"
                   >
                     {isEditingExistingEvent ? "New draft" : "Reset draft"}
                   </button>
@@ -2044,7 +2044,7 @@ export function TemplateBuilder() {
                       isLoadingSession ||
                       !canSaveDraft
                     }
-                    className="action-primary h-11 rounded-md px-4 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-[#fed7aa]"
+                    className="action-primary h-10 rounded-md px-3.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-[#fed7aa]"
                   >
                     {isSaving
                       ? "Saving..."

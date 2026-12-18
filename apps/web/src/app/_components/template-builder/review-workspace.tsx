@@ -474,26 +474,26 @@ export function ReviewWorkspace({
 
           <div
             id="portfolio-review-records"
-            className="review-table-scroll scroll-mt-28 max-h-[62vh] overflow-auto rounded-lg border border-[#cfe0dc] bg-white/75 shadow-[0_14px_34px_rgba(124,69,32,0.08)] lg:max-h-[calc(100vh-18rem)] lg:scroll-mt-5"
+            className="review-table-scroll scroll-mt-28 max-h-[48vh] overflow-auto rounded-lg border border-[#cfe0dc] bg-white/75 shadow-[0_14px_34px_rgba(124,69,32,0.08)] lg:max-h-[calc(100vh-20rem)] lg:scroll-mt-5"
           >
-            <table className="min-w-full border-collapse bg-white/78 text-sm">
-              <thead className="sticky top-0 z-10 bg-[#eaf6f2] text-left text-xs font-semibold uppercase tracking-[0.08em] text-[#5f7370] shadow-[0_1px_0_#dfe4dc]">
+            <table className="min-w-full border-collapse bg-white/78 text-xs">
+              <thead className="sticky top-0 z-10 bg-[#eaf6f2] text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-[#5f7370] shadow-[0_1px_0_#dfe4dc]">
                 <tr>
-                  <th className="w-16 border-b border-[#dfe4dc] px-3 py-3">
+                  <th className="w-12 border-b border-[#dfe4dc] px-2 py-2">
                     Row
                   </th>
                   {fields.map((field) => (
                     <th
                       key={field.id}
-                      className="min-w-[180px] border-b border-[#dfe4dc] px-3 py-3"
+                      className="min-w-[140px] border-b border-[#dfe4dc] px-2 py-2"
                     >
                       {field.label}
                     </th>
                   ))}
-                  <th className="w-32 border-b border-[#dfe4dc] px-3 py-3">
+                  <th className="w-28 border-b border-[#dfe4dc] px-2 py-2">
                     Review status
                   </th>
-                  <th className="w-56 border-b border-[#dfe4dc] px-3 py-3">
+                  <th className="w-28 border-b border-[#dfe4dc] px-2 py-2">
                     Actions
                   </th>
                 </tr>
@@ -531,8 +531,8 @@ export function ReviewWorkspace({
                     const isBusy = busyRecordIds.includes(record.id);
 
                     return (
-                      <tr key={record.id} className="border-t border-[#edf0ea] transition hover:bg-[#f6fbf8]">
-                        <td className="align-top px-3 py-3 font-semibold text-[#334033]">
+                      <tr key={record.id} className="border-t border-[#edf0ea] text-xs transition hover:bg-[#f6fbf8]">
+                        <td className="align-top px-2 py-2 font-semibold text-[#334033]">
                           {record.rowNumber ?? "-"}
                         </td>
                         {fields.map((field) => {
@@ -546,7 +546,7 @@ export function ReviewWorkspace({
                           const validationIssues = value?.validationIssues ?? [];
 
                           return (
-                            <td key={field.id} className="align-top px-3 py-3">
+                            <td key={field.id} className="align-top px-2 py-2">
                               <ReviewCell
                                 field={field}
                                 value={record.data[field.key]}
@@ -561,34 +561,40 @@ export function ReviewWorkspace({
                             </td>
                           );
                         })}
-                        <td className="align-top px-3 py-3">
+                        <td className="align-top px-2 py-2">
                           <StatusBadge status={record.status} />
                         </td>
-                        <td className="align-top px-3 py-3">
-                          <div className="flex flex-wrap gap-2">
+                        <td className="align-top px-2 py-2">
+                          <div className="flex items-center gap-1">
                             <button
                               type="button"
                               onClick={() => onSave(record)}
                               disabled={isBusy}
-                              className="h-11 rounded-md border border-[#cbd5c8] px-3 text-xs font-semibold text-[#334033] transition hover:bg-[#f3f5ef] disabled:cursor-not-allowed disabled:opacity-50 sm:h-9"
+                              aria-label={`Save row ${record.rowNumber ?? ""}`}
+                              title="Save"
+                              className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-[#cbd5c8] text-[#334033] transition hover:bg-[#f3f5ef] disabled:cursor-not-allowed disabled:opacity-50"
                             >
-                              Save
+                              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="M5 4h12l3 3v13H4V4h1Zm3 0v6h8V4M8 20v-7h8v7" /></svg>
                             </button>
                             <button
                               type="button"
                               onClick={() => onApprove(record)}
                               disabled={isBusy}
-                              className="action-primary h-11 rounded-md px-3 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 sm:h-9"
+                              aria-label={`Approve row ${record.rowNumber ?? ""}`}
+                              title="Approve"
+                              className="action-primary grid h-8 w-8 shrink-0 place-items-center rounded-md text-white disabled:cursor-not-allowed disabled:opacity-50"
                             >
-                              Approve
+                              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="m5 12 4 4L19 6" /></svg>
                             </button>
                             <button
                               type="button"
                               onClick={() => onReject(record)}
                               disabled={isBusy}
-                              className="h-11 rounded-md border border-[#d9b7aa] px-3 text-xs font-semibold text-[#8a3d2d] transition hover:bg-[#fff1ed] disabled:cursor-not-allowed disabled:opacity-50 sm:h-9"
+                              aria-label={`Reject row ${record.rowNumber ?? ""}`}
+                              title="Reject"
+                              className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-[#d9b7aa] text-[#8a3d2d] transition hover:bg-[#fff1ed] disabled:cursor-not-allowed disabled:opacity-50"
                             >
-                              Reject
+                              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="m7 7 10 10M17 7 7 17" /></svg>
                             </button>
                           </div>
                         </td>

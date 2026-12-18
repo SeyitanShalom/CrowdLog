@@ -376,30 +376,44 @@ export function buildReviewerInvitationEmail(
   input: ReviewerInvitationEmailInput,
   appBaseUrl: string,
 ): ReviewerInvitationEmailMessage {
-  const reviewerName = input.reviewerName?.trim() || input.reviewerEmail;
+  const reviewerName = input.reviewerName?.trim() || "there";
   const invitedBy =
     input.invitedByName?.trim() ||
     input.invitedByEmail?.trim() ||
     "A CrowdLog event owner";
   const inviteUrl = invitationUrl(appBaseUrl, input.eventId);
   const eventTitle = input.eventTitle.trim() || "this CrowdLog event";
-  const subject = `Invitation to review ${eventTitle} in CrowdLog`;
+  const subject = `You're invited to review ${eventTitle} on CrowdLog`;
   const text = [
     `Hello ${reviewerName},`,
     "",
-    `${invitedBy} added you as a reviewer for "${eventTitle}".`,
+    `${invitedBy} invited you to review attendance for "${eventTitle}" on CrowdLog.`,
     "",
-    `Open CrowdLog: ${inviteUrl}`,
+    "As a reviewer, you can check extracted attendance records, correct any details, and approve or reject submissions.",
+    "",
+    `Review this event: ${inviteUrl}`,
+    "",
     `Sign in with this email address: ${input.reviewerEmail}`,
+    "If you don't have a CrowdLog account yet, create one using this same email address.",
     "",
-    "You can review extracted attendance rows, correct OCR values, and approve or reject records for this event.",
+    "If you weren't expecting this invitation, you can ignore this email.",
   ].join("\n");
   const html = [
-    `<p>Hello ${escapeHtml(reviewerName)},</p>`,
-    `<p>${escapeHtml(invitedBy)} added you as a reviewer for <strong>${escapeHtml(eventTitle)}</strong>.</p>`,
-    `<p><a href="${escapeHtml(inviteUrl)}">Open CrowdLog</a></p>`,
-    `<p>Sign in with this email address: <strong>${escapeHtml(input.reviewerEmail)}</strong></p>`,
-    "<p>You can review extracted attendance rows, correct OCR values, and approve or reject records for this event.</p>",
+    '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">You have been invited to review attendance records in CrowdLog.</div>',
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0;padding:32px 12px;background:#f4f6f4;font-family:Arial,Helvetica,sans-serif;color:#1f2d28"><tr><td align="center">',
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#ffffff;border:1px solid #e1e8e3;border-radius:12px;overflow:hidden"><tr><td style="padding:22px 28px;border-bottom:1px solid #e8eeea">',
+    '<div style="font-size:18px;font-weight:700;color:#246c5a">CrowdLog</div>',
+    '</td></tr><tr><td style="padding:30px 28px 24px">',
+    `<p style="margin:0 0 16px;font-size:16px;line-height:1.5">Hello ${escapeHtml(reviewerName)},</p>`,
+    `<p style="margin:0 0 12px;font-size:15px;line-height:1.65"><strong>${escapeHtml(invitedBy)}</strong> invited you to review attendance for:</p>`,
+    `<div style="margin:0 0 20px;padding:14px 16px;border:1px solid #e1e8e3;border-radius:8px;background:#f8faf8;font-size:16px;font-weight:700;line-height:1.5">${escapeHtml(eventTitle)}</div>`,
+    '<p style="margin:0 0 24px;font-size:14px;line-height:1.65;color:#52635b">As a reviewer, you can check extracted attendance records, correct details, and approve or reject submissions.</p>',
+    `<p style="margin:0 0 22px"><a href="${escapeHtml(inviteUrl)}" style="display:inline-block;padding:12px 18px;border-radius:7px;background:#d95f35;color:#ffffff;text-decoration:none;font-size:14px;font-weight:700">Review this event</a></p>`,
+    `<p style="margin:0 0 8px;font-size:13px;line-height:1.6;color:#52635b">Sign in using <strong style="color:#1f2d28">${escapeHtml(input.reviewerEmail)}</strong>.</p>`,
+    '<p style="margin:0;font-size:13px;line-height:1.6;color:#52635b">If you don\'t have a CrowdLog account yet, create one using this same email address.</p>',
+    '</td></tr><tr><td style="padding:16px 28px;border-top:1px solid #e8eeea;background:#fbfcfb">',
+    '<p style="margin:0;font-size:12px;line-height:1.6;color:#77847d">If you weren\'t expecting this invitation, you can ignore this email.</p>',
+    '</td></tr></table></td></tr></table>',
   ].join("");
 
   return {
